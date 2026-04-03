@@ -27,16 +27,22 @@ namespace ccpractical.Controllers
             
 
         // 4. Add Employee
-        [HttpGet("add")]
-        public string Add()
-        {employees.Add("John");
-            return "Employee Added: John";}
-         // 5. Show Employees
+        static List<string> employees = new List<string>();
+
+        [HttpGet("add/{name}/{dept}")]
+        public string Add(string name, string dept)
+        {
+            employees.Add($"{name} - {dept}");
+            return $"Employee Added: {name} ({dept})";
+        }
+
         [HttpGet("show")]
         public string Show()
         {
-            return string.Join(", ", employees);
+            return string.Join(" | ", employees);
         }
+  
+
 
         // 6. Square & Cube
         [HttpGet("power")]
@@ -81,8 +87,39 @@ namespace ccpractical.Controllers
             return $"Sum = {a+b}";}
         
       }}
+      #java
+#cube :
+import javax.jws.WebService;
+import javax.jws.WebMethod;
 
+@WebService
+public class MathService {
 
+    @WebMethod
+    public int square(int n) {
+        return n * n;
+    }
+
+    @WebMethod
+    public int cube(int n) {
+        return n * n * n;
+    }
+}
+
+<dependency>
+    <groupId>jakarta.xml.ws</groupId>
+    <artifactId>jakarta.xml.ws-api</artifactId>
+    <version>2.3.3</version>
+</dependency>
+
+<dependency>
+    <groupId>com.sun.xml.ws</groupId>
+    <artifactId>jaxws-rt</artifactId>
+    <version>2.3.3</version>
+</dependency>
+
+ import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
 
 
 #CONSUMING A .NET WS
