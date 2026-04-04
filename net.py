@@ -27,19 +27,23 @@ namespace ccpractical.Controllers
             
 
         // 4. Add Employee
+        [Route("api/[controller]")]
+    [ApiController]
         static List<string> employees = new List<string>();
 
-        [HttpGet("add/{name}/{dept}")]
-        public string Add(string name, string dept)
+        // Example: /api/employee/add?name=John
+        [HttpGet("add")]
+        public string Add(string name)
         {
-            employees.Add($"{name} - {dept}");
-            return $"Employee Added: {name} ({dept})";
+            employees.Add(name);
+            return "Employee Added: " + name;
         }
 
+        // Example: /api/employee/show
         [HttpGet("show")]
         public string Show()
         {
-            return string.Join(" | ", employees);
+            return string.Join(", ", employees);
         }
   
 
